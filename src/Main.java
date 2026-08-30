@@ -34,20 +34,20 @@ public class Main {
     public static void recommendAppVersion(int clientOS, int clientDeviceYear) {
         int thresholdYear = 2015;
 
-        if (clientOS == 0) {
-            if (clientDeviceYear < thresholdYear) {
-                System.out.println("Установите облегченную версию приложения для iOS по ссылке");
-            } else {
-                System.out.println("Установите обычную версию приложения для iOS по ссылке");
-            }
-        } else if (clientOS == 1) {
-            if (clientDeviceYear < thresholdYear) {
-                System.out.println("Установите облегченную версию приложения для Android по ссылке");
-            } else {
-                System.out.println("Установите обычную версию приложения для Android по ссылке");
-            }
-        } else {
+        if (clientOS != 0 && clientOS != 1) {
             System.out.println("Неизвестная операционная система.");
+            return;
+        }
+
+        String osName = "iOS";
+        if (clientOS == 1) {
+            osName = "Android";
+        }
+
+        if (clientDeviceYear < thresholdYear) {
+            System.out.println("Установите облегченную версию приложения для " + osName + " по ссылке");
+        } else {
+            System.out.println("Установите обычную версию приложения для " + osName + " по ссылке");
         }
     }
 
